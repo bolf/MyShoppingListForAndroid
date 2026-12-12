@@ -1,10 +1,14 @@
 package me.blf.myshoppinglist.data.local.entity
 
 import androidx.room3.ColumnInfo
+import androidx.room3.ColumnTypeConverters
 import androidx.room3.Entity
 import androidx.room3.ForeignKey
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
+import me.blf.myshoppinglist.model.FulfilmentState
+import me.blf.myshoppinglist.util.BigDecimalConverters
+import me.blf.myshoppinglist.util.FulfilmentStateConverters
 import java.math.BigDecimal
 
 @Entity(
@@ -29,5 +33,5 @@ data class PurchasingItemEntity(
     @ColumnInfo(name = "planned_quantity") val plannedQuantity: Int,
     @ColumnInfo(name = "actual_quantity") val actualQuantity: Int,
     val price: BigDecimal,
-    @ColumnInfo(name = "fulfilment_state") val fulfilmentState: String
+    @ColumnInfo(name = "fulfilment_state") val fulfilmentState: FulfilmentState
 )
