@@ -7,7 +7,8 @@ import androidx.room3.Index
 import androidx.room3.PrimaryKey
 
 @Entity(
-    tableName = "shopping_items", foreignKeys = [ForeignKey(
+    tableName = "shopping_items",
+    foreignKeys = [ForeignKey(
         entity = ShoppingItemCategoryEntity::class,
         parentColumns = ["id"],
         childColumns = ["category_id"],
@@ -16,7 +17,7 @@ import androidx.room3.PrimaryKey
     )], indices = [Index(value = ["category_id"])]
 )
 data class ShoppingItemEntity(
-    @PrimaryKey val id: Int,
+    @PrimaryKey (autoGenerate = true) val id: Long = 0,
     @ColumnInfo val name: String,
     @ColumnInfo(name = "category_id") val categoryId: Int
 )

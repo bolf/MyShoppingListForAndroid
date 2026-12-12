@@ -5,5 +5,7 @@ import androidx.room3.Entity
 import androidx.room3.PrimaryKey
 
 @Entity(tableName = "shopping_item_categories")
-data class ShoppingItemCategoryEntity(@PrimaryKey val id: Int,
-    @ColumnInfo val name: String, @ColumnInfo val order: Int)
+data class ShoppingItemCategoryEntity(
+    @PrimaryKey (autoGenerate = true) val id: Long = 0,
+    @ColumnInfo val name: String,
+    @ColumnInfo val order: Int)
