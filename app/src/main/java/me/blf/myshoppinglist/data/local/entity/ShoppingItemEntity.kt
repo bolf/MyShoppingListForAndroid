@@ -19,5 +19,5 @@ import androidx.room3.PrimaryKey
 data class ShoppingItemEntity(
     @PrimaryKey (autoGenerate = true) val id: Long = 0,
     @ColumnInfo val name: String,
-    @ColumnInfo(name = "category_id") val categoryId: Int
+    @ColumnInfo(name = "category_id") val categoryId: Long
 )

@@ -1,4 +1,4 @@
-package me.blf.myshoppinglist
+package me.blf.myshoppinglist.dao
 
 import android.content.Context
 import androidx.room3.Room
@@ -22,7 +22,7 @@ class ShoppingItemCategoryDaoTest {
 
     @Before
     fun before() {
-        var context = ApplicationProvider.getApplicationContext<Context>()
+        val context = ApplicationProvider.getApplicationContext<Context>()
         db = Room.inMemoryDatabaseBuilder<DataBase>(context)
             .setDriver(AndroidSQLiteDriver()).build()
         shoppingItemCategoryDao = db.shoppingItemCategoryDao()
@@ -43,7 +43,7 @@ class ShoppingItemCategoryDaoTest {
     @Test
     fun deleteShoppingItemCategory() = runBlocking {
         shoppingItemCategoryDao.insert(ShoppingItemCategoryEntity(name = "Мясо"))
-        var store = shoppingItemCategoryDao.findByName("Мясо")
+        val store = shoppingItemCategoryDao.findByName("Мясо")
         shoppingItemCategoryDao.delete(store.first())
     }
 

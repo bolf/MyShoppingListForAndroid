@@ -1,4 +1,4 @@
-package me.blf.myshoppinglist
+package me.blf.myshoppinglist.dao
 
 import android.content.Context
 import androidx.room3.Room
@@ -22,28 +22,28 @@ class StoreDaoTest {
 
     @Before
     fun before() {
-        var context = ApplicationProvider.getApplicationContext<Context>()
+        val context = ApplicationProvider.getApplicationContext<Context>()
         db = Room.inMemoryDatabaseBuilder<DataBase>(context)
             .setDriver(AndroidSQLiteDriver()).build()
         storeDao = db.storeDao()
     }
 
     @Test
-    fun insertAndReadStore() = runBlocking {
+    fun insertAndRead() = runBlocking {
         storeDao.insert(StoreEntity(name = "Лента"))
         assertTrue(storeDao.getAll().any { it.name == "Лента" })
     }
 
     @Test
-    fun insertAndFindStore() = runBlocking {
+    fun insertAndFind() = runBlocking {
         storeDao.insert(StoreEntity(name = "Лента"))
         assertTrue(storeDao.findByName("лен").any {it.name == "Лента"})
     }
 
     @Test
-    fun deleteStore() = runBlocking {
+    fun delete() = runBlocking {
         storeDao.insert(StoreEntity(name = "Лента"))
-        var store = storeDao.findByName("лен")
+        val store = storeDao.findByName("лен")
         storeDao.delete(store.first())
     }
 
