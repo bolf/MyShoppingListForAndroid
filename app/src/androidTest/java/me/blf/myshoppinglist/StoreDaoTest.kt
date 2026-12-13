@@ -8,8 +8,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import junit.framework.TestCase.assertTrue
 import kotlinx.coroutines.runBlocking
 import me.blf.myshoppinglist.data.local.DataBase
+import me.blf.myshoppinglist.data.local.dao.StoreDao
 import me.blf.myshoppinglist.data.local.entity.StoreEntity
-import me.blf.myshoppinglist.data.repository.StoreDao
+import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -30,6 +31,24 @@ class StoreDaoTest {
     @Test
     fun insertAndReadStore() = runBlocking {
         storeDao.insert(StoreEntity(name = "Лента"))
-        assertTrue(storeDao.getAll().isNotEmpty())
+        assertTrue(storeDao.getAll().any { it.name == "Лента" })
+    }
+
+    @Test
+    fun insertAndFindStore() = runBlocking {
+        storeDao.insert(StoreEntity(name = "Лента"))
+        assertTrue(storeDao.findByName("лен").any {it.name == "Лента"})
+    }
+
+    @Test
+    fun deleteStore() = runBlocking {
+        storeDao.insert(StoreEntity(name = "Лента"))
+        var store = storeDao.findByName("лен")
+        storeDao.delete(store.first())
+    }
+
+    @After
+    fun after() {
+        db.close()
     }
 }

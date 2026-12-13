@@ -8,4 +8,4 @@ import androidx.room3.PrimaryKey
 data class ShoppingItemCategoryEntity(
     @PrimaryKey (autoGenerate = true) val id: Long = 0,
     @ColumnInfo val name: String,
-    @ColumnInfo val order: Int)
+    @ColumnInfo val order: Int = 99)

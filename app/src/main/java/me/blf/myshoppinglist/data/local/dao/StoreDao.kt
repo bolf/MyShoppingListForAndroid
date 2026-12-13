@@ -1,4 +1,4 @@
-package me.blf.myshoppinglist.data.repository
+package me.blf.myshoppinglist.data.local.dao
 
 import androidx.room3.Dao
 import androidx.room3.Delete
@@ -17,7 +17,7 @@ interface StoreDao {
     fun observeAll(): Flow<List<StoreEntity>>
 
     @Query("select * from stores where lower(name) like lower('%' || :name || '%')")
-    suspend fun findByName(name: String) : List<Store>
+    suspend fun findByName(name: String) : List<StoreEntity>
 
     @Upsert
     suspend fun insert(store: StoreEntity)
