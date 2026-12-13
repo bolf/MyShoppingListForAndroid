@@ -6,7 +6,6 @@ import androidx.room3.Query
 import androidx.room3.Upsert
 import kotlinx.coroutines.flow.Flow
 import me.blf.myshoppinglist.data.local.entity.StoreEntity
-import me.blf.myshoppinglist.model.Store
 
 @Dao
 interface StoreDao {
@@ -20,8 +19,8 @@ interface StoreDao {
     suspend fun findByName(name: String) : List<StoreEntity>
 
     @Upsert
-    suspend fun insert(store: StoreEntity)
+    suspend fun insert(entity: StoreEntity)
 
     @Delete
-    suspend fun delete(store: StoreEntity)
+    suspend fun delete(entity: StoreEntity)
 }
