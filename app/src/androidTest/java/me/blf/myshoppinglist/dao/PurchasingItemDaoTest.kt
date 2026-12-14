@@ -6,7 +6,6 @@ import androidx.sqlite.driver.AndroidSQLiteDriver
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import junit.framework.TestCase.assertTrue
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import me.blf.myshoppinglist.data.local.DataBase
 import me.blf.myshoppinglist.data.local.dao.PurchasingDao
@@ -20,7 +19,6 @@ import me.blf.myshoppinglist.data.local.entity.ShoppingItemCategoryEntity
 import me.blf.myshoppinglist.data.local.entity.ShoppingItemEntity
 import me.blf.myshoppinglist.data.local.entity.StoreEntity
 import me.blf.myshoppinglist.model.FulfilmentState
-import me.blf.myshoppinglist.model.Purchasing
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
