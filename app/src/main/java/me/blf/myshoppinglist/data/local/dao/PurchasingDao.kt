@@ -11,7 +11,7 @@ import me.blf.myshoppinglist.data.local.entity.PurchasingEntity
 @Dao
 interface PurchasingDao {
     @Upsert
-    suspend fun insert(entity: PurchasingEntity)
+    suspend fun insert(entity: PurchasingEntity): Long
 
     @Delete
     suspend fun delete(entity: PurchasingEntity)

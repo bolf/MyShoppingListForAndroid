@@ -37,7 +37,7 @@ interface ShoppingItemDao {
     suspend fun findByCategory(categoryId: Long) : List<ShoppingItemWithCategoryDto>
 
     @Upsert
-    suspend fun insert(shoppingItem: ShoppingItemEntity)
+    suspend fun insert(shoppingItem: ShoppingItemEntity): Long
 
     @Query ("""delete from shopping_items where id = :shoppingItemIndex""")
     suspend fun deleteByIndex(shoppingItemIndex: Long)

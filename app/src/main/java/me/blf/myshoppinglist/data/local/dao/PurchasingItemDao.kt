@@ -35,7 +35,7 @@ interface PurchasingItemDao {
     suspend fun update(purchItemId: Long, state: FulfilmentState)
 
     @Upsert
-    suspend fun insert(entity: PurchasingItemEntity)
+    suspend fun insert(entity: PurchasingItemEntity): Long
 
     @Delete
     suspend fun delete(entity: PurchasingItemEntity)

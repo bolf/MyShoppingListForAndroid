@@ -19,7 +19,7 @@ interface StoreDao {
     suspend fun findByName(name: String) : List<StoreEntity>
 
     @Upsert
-    suspend fun insert(entity: StoreEntity)
+    suspend fun insert(entity: StoreEntity): Long
 
     @Delete
     suspend fun delete(entity: StoreEntity)
