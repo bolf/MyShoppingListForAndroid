@@ -71,14 +71,26 @@ class PurchasingItemDaoTest {
 
     @Test
     fun delete() = runBlocking {
-        prepareEntities(1)
+        val idMap = prepareEntities(1)
         purchasingItemDao.delete(PurchasingItemEntity(id = 7, purchasingId = 5,
             shoppingItemId = 1, plannedQuantity = 100,
             actualQuantity = 0, price = BigDecimal(10), fulfilmentState = FulfilmentState.PLANNED))
-        assertTrue(purchasingItemDao.observeByPurchasingId(5).first().isEmpty())
+        assertTrue(purchasingItemDao.observeByPurchasingId(idMap["purchId"] ?: -1).first().isEmpty())
     }
 
-
+    @Test
+    fun update() = runBlocking {
+        val idMap = prepareEntities(1)
+        val id = purchasingItemDao.insert(PurchasingItemEntity(id = 7,
+            purchasingId = idMap["purchId"] ?: -1,
+            shoppingItemId = idMap["shItemId"] ?: -1,
+            plannedQuantity = 100, actualQuantity = 0, price = BigDecimal(10),
+            fulfilmentState = FulfilmentState.PLANNED))
+        purchasingItemDao.update(id, FulfilmentState.SKIPPED)
+        assertTrue(
+            purchasingItemDao.observeByPurchasingId(idMap["purchId"] ?: -1)
+                .first().first().fulfilmentState == FulfilmentState.SKIPPED)
+    }
 
     @After
     fun after() {
