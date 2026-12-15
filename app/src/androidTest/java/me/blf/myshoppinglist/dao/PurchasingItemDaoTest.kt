@@ -6,6 +6,7 @@ import androidx.sqlite.driver.AndroidSQLiteDriver
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import junit.framework.TestCase.assertTrue
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import me.blf.myshoppinglist.data.local.DataBase
 import me.blf.myshoppinglist.data.local.dao.PurchasingDao
@@ -46,17 +47,38 @@ class PurchasingItemDaoTest {
         categoryDao = db.shoppingItemCategoryDao()
     }
 
+    suspend fun prepareEntities(ord: Int): Map<String, Long> {
+        val catId = categoryDao.insert(ShoppingItemCategoryEntity(name = "Музыкальные инструменты", order = ord))
+        val shItemId = shoppingItemDao.insert(ShoppingItemEntity(name = "Струны из кошачьих усов", categoryId = catId))
+        val storeId = storeDao.insert(StoreEntity(name = "Лента"))
+        val purchId = purchasingDao.insert(PurchasingEntity(storeId = storeId, date = "2026-12-14", done = false))
+        return mapOf("purchId" to purchId, "shItemId" to shItemId)
+    }
+
     @Test
     fun insertAndRead() = runBlocking {
-        categoryDao.insert(ShoppingItemCategoryEntity(id = 2, name = "Музфкальные инструменты"))
-        shoppingItemDao.insert(ShoppingItemEntity(id = 1, name = "Струны из кошачьих усов", categoryId = 2))
-        storeDao.insert(StoreEntity(id = 3, name = "Лента"))
-        purchasingDao.insert(PurchasingEntity(id = 5, storeId = 3, date = "2026-12-14", done = false))
-        val id = purchasingItemDao.insert(PurchasingItemEntity(id = 7, purchasingId = 5,
+        val idMap = prepareEntities(1)
+        val id = purchasingItemDao.insert(PurchasingItemEntity(id = 7,
+            purchasingId = idMap["purchId"] ?: -1,
+            shoppingItemId = idMap["shItemId"] ?: -1,
+            plannedQuantity = 100, actualQuantity = 0, price = BigDecimal(10),
+            fulfilmentState = FulfilmentState.PLANNED))
+        assertTrue(id == 7L)
+
+        val purchItemDto = purchasingItemDao.observeByPurchasingId(idMap["purchId"] ?: -1).first()[0]
+        assertTrue(purchItemDto.shoppingItemCategoryName == "Музыкальные инструменты")
+    }
+
+    @Test
+    fun delete() = runBlocking {
+        prepareEntities(1)
+        purchasingItemDao.delete(PurchasingItemEntity(id = 7, purchasingId = 5,
             shoppingItemId = 1, plannedQuantity = 100,
             actualQuantity = 0, price = BigDecimal(10), fulfilmentState = FulfilmentState.PLANNED))
-        assertTrue(id.toInt() == 7)
+        assertTrue(purchasingItemDao.observeByPurchasingId(5).first().isEmpty())
     }
+
+
 
     @After
     fun after() {
