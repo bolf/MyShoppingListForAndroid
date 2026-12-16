@@ -12,7 +12,8 @@ import me.blf.myshoppinglist.model.FulfilmentState
 @Dao
 interface PurchasingItemDao {
     @Query("""select pur_item.id, pur_item.purchasing_id as purchasingId, purch.store_id as storeId,
-                store.name as storeName, purch.date, purch.done, pur_item.shopping_item_id as shoppingItemId,
+                store.name as storeName, purch.date, purch.done, purch.manual_total as manualTotal,  
+                pur_item.shopping_item_id as shoppingItemId,
                 sh_item.name as shoppingItemName, sh_item.category_id as shoppingItemCategoryId,
                 cat.name as shoppingItemCategoryName, cat.`order` as shoppingItemCategoryOrder,
                 pur_item.planned_quantity as plannedQuantity, pur_item.actual_quantity as actualQuantity,

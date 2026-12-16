@@ -16,6 +16,7 @@ import me.blf.myshoppinglist.data.local.entity.StoreEntity
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.math.BigDecimal
 
 @RunWith(AndroidJUnit4::class)
 class PurchasingDaoTest {
@@ -36,8 +37,10 @@ class PurchasingDaoTest {
     fun insertAndRead() = runBlocking {
         storeDao.insert(StoreEntity(name = "Лента"))
         val store = storeDao.getAll().first()
-        purchasingDao.insert(PurchasingEntity(storeId = store.id, date = "2026-11-09", done = true))
+        purchasingDao.insert(PurchasingEntity(storeId = store.id, date = "2026-11-09",
+            done = true, manualTotal = BigDecimal(555.00)))
         val purchDto = purchasingDao.observeAll().first()[0]
         assertTrue(purchDto.date == "2026-11-09" && purchDto.done && purchDto.storeName == "Лента")
+        assertTrue(purchDto.manualTotal == BigDecimal(555.00))
     }
 }

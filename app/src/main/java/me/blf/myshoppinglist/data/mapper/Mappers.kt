@@ -44,8 +44,8 @@ purchasingId = purchasing.id, shoppingItemId = shoppingItem.id, plannedQuantity 
 actualQuantity = actualQuantity, price = price, fulfilmentState = fulfilmentState)
 
 fun Purchasing.toEntity(): PurchasingEntity = PurchasingEntity(id = id, storeId = store.id,
-    date = date, done = done)
+    date = date, done = done, manualTotal = manualTotal)
 
 fun PurchasingWithStoreDto.toDomain(): Purchasing = Purchasing(id = id, store = Store(id = storeId,
-    name = storeName), date = date, done = done)
+    name = storeName), date = date, done = done, manualTotal = manualTotal)
 

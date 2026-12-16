@@ -19,5 +19,6 @@ data class PurchasingItemDetailsDto
     val plannedQuantity: Int,
     val actualQuantity: Int,
     val price: BigDecimal,
-    val fulfilmentState: FulfilmentState
+    val fulfilmentState: FulfilmentState,
+    val manualTotal: BigDecimal
 )
