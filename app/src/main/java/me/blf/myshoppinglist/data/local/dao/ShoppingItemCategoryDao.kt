@@ -19,8 +19,8 @@ interface ShoppingItemCategoryDao {
     suspend fun findByName(name: String) : List<ShoppingItemCategoryEntity>
 
     @Upsert
-    suspend fun insert(store: ShoppingItemCategoryEntity): Long
+    suspend fun insert(category: ShoppingItemCategoryEntity): Long
 
     @Delete
-    suspend fun delete(store: ShoppingItemCategoryEntity)
+    suspend fun delete(category: ShoppingItemCategoryEntity)
 }
