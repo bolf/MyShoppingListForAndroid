@@ -17,7 +17,7 @@ interface PurchasingDao {
     suspend fun delete(entity: PurchasingEntity)
 
     @Query("""select purch.id, purch.date, purch.done, purch.store_id as storeId, 
-                    store.name as storeName, manual_total as manualTotal   
+                    store.name as storeName, comment, manual_total as manualTotal   
               from purchasings as purch
               join stores as store on purch.store_id = store.id""")
     fun observeAll(): Flow<List<PurchasingWithStoreDto>>

@@ -7,4 +7,5 @@ data class Purchasing(
     val store: Store,
     val date: String,
     val done: Boolean,
+    val comment: String? = null,
     val manualTotal: BigDecimal? = null)

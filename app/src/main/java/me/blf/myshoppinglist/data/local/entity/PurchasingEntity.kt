@@ -17,5 +17,6 @@ data class PurchasingEntity(
     @ColumnInfo(name = "store_id") val storeId: Long,
     @ColumnInfo val date: String,
     @ColumnInfo val done: Boolean,
+    @ColumnInfo val comment: String? = null,
     @ColumnInfo(name = "manual_total") val manualTotal: BigDecimal? = null
 )

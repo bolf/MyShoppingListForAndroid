@@ -20,5 +20,6 @@ data class PurchasingItemDetailsDto
     val actualQuantity: Int,
     val price: BigDecimal,
     val fulfilmentState: FulfilmentState,
+    val comment: String,
     val manualTotal: BigDecimal
 )
