@@ -2,9 +2,12 @@ package me.blf.myshoppinglist.data.local.dto
 
 import java.math.BigDecimal
 
-data class PurchasingWithStoreDto(val id: Long, val date: String, val done: Boolean,
-                                  val storeId: Long, val storeName: String,
+data class PurchasingWithStoreDto(val id: Long,
+                                  val storeId: Long,
+                                  val storeName: String,
+                                  val date: String,
+                                  val done: Boolean,
                                   val comment: String?,
-                                  val itemCount: Int?,
+                                  val itemsCount: Int?,
                                   val autoTotal: BigDecimal?,
-                                  val manualTotal: BigDecimal?)
+                                  val manualTotal: BigDecimal?,)

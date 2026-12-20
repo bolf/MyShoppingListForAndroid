@@ -8,7 +8,7 @@ data class Purchasing(
     val date: String,
     val done: Boolean,
     val comment: String? = null,
-    val itemsCount: Int = 0,
+    val itemsCount: Int? = 0,
     val manualTotal: BigDecimal? = null,
     val autoTotal: BigDecimal? = null) {
     val effectiveTotal: BigDecimal

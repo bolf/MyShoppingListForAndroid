@@ -47,5 +47,6 @@ fun Purchasing.toEntity(): PurchasingEntity = PurchasingEntity(id = id, storeId 
     date = date, done = done, comment = comment, manualTotal = manualTotal)
 
 fun PurchasingWithStoreDto.toDomain(): Purchasing = Purchasing(id = id, store = Store(id = storeId,
-    name = storeName), date = date, done = done, comment = comment, manualTotal = manualTotal)
+    name = storeName), date = date, done = done, comment = comment, manualTotal = manualTotal,
+    itemsCount = itemsCount, autoTotal = autoTotal)
 
