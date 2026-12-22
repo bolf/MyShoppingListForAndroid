@@ -26,7 +26,7 @@ import me.blf.myshoppinglist.model.toShortDisplayDate
 @Composable
 fun PurchasingsScreen(viewModel: PurchasingListViewModel = viewModel(factory = PurchasingListViewModel.factory)) {
     val uiState by viewModel.state.collectAsStateWithLifecycle()
-    Scaffold(topBar = { TopAppBar(title = { Text("Покупки") }) }) { innerPadding ->
+    Scaffold(floatingActionButton = {  }) { innerPadding ->
         LazyColumn(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             items(uiState.purchasingList, key = { it.id }) { purchasing ->
                 Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
