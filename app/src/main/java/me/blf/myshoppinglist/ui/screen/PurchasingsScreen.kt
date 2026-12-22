@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import me.blf.myshoppinglist.model.toShortDisplayDate
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -33,26 +34,28 @@ fun PurchasingsScreen(viewModel: PurchasingListViewModel = viewModel(factory = P
                     Text(
                         text = purchasing.store.name,
                         fontSize = 16.sp,
-                        modifier = Modifier.alignByBaseline().weight(1f)
-                            .background(color = if (purchasing.done) Color(0xFF2E7D32) else Color.Gray),
+                        modifier = Modifier.alignByBaseline().weight(2f),
+                        color = if (purchasing.done) Color(0xFF2E7D32) else Color.Gray
                     )
                     Text(
                         text = purchasing.itemsCount.toString(),
                         fontSize = 16.sp,
-                        modifier = Modifier.alignByBaseline().weight(1f)
-                            .background(color = if (purchasing.done) Color(0xFF2E7D32) else Color.Gray),
+                        modifier = Modifier.alignByBaseline().weight(0.5f),
+                        color = if (purchasing.done) Color(0xFF2E7D32) else Color.Gray
                     )
                     Text(
                         text = purchasing.effectiveTotal.toString(),
                         fontSize = 16.sp,
-                        modifier = Modifier.alignByBaseline().weight(1f)
-                            .background(color = if (purchasing.done) Color(0xFF2E7D32) else Color.Gray),
+                        modifier = Modifier.alignByBaseline().weight(1f),
+                        color = if (purchasing.done) Color(0xFF2E7D32) else Color.Gray
                     )
                     Text(
-                        text = purchasing.date,
+                        text = purchasing.date.toShortDisplayDate(),
                         fontSize = 16.sp,
-                        modifier = Modifier.alignByBaseline().weight(1f)
-                            .background(color = if (purchasing.done) Color(0xFF2E7D32) else Color.Gray),
+                        modifier = Modifier.alignByBaseline().weight(1f),
+                        color = if (purchasing.done) Color(0xFF2E7D32) else Color.Gray,
+                        maxLines = 1,
+                        softWrap = false
                     )
                 }
             }
