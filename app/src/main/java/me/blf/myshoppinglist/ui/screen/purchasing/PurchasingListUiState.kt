@@ -1,4 +1,4 @@
-package me.blf.myshoppinglist.ui.screen
+package me.blf.myshoppinglist.ui.screen.purchasing
 
 import me.blf.myshoppinglist.model.Purchasing
 

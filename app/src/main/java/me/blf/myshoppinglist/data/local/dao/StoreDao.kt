@@ -12,7 +12,7 @@ interface StoreDao {
     @Query("select * from stores")
     suspend fun getAll(): List<StoreEntity>
 
-    @Query("select * from stores")
+    @Query("select * from stores order by name asc")
     fun observeAll(): Flow<List<StoreEntity>>
 
     @Query("select * from stores where lower(name) like lower('%' || :name || '%')")

@@ -38,7 +38,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.launch
-import me.blf.myshoppinglist.ui.screen.PurchasingsScreen
+import me.blf.myshoppinglist.ui.screen.purchasing.PurchasingsScreen
+import me.blf.myshoppinglist.ui.screen.store.StoresScreen
 
 sealed class Screen(val route: String, val title: String, val icon: ImageVector) {
     data object Purchasings : Screen("purchasings", "Покупки", Icons.Default.ShoppingCart)
@@ -121,7 +122,7 @@ fun MyShoppingListModalNavigationDrawer() {
                     ScreenContent("Экран: Категории товаров")
                 }
                 composable(Screen.Stores.route) {
-                    ScreenContent("Экран: Магазины")
+                    StoresScreen()
                 }
             }
         }
