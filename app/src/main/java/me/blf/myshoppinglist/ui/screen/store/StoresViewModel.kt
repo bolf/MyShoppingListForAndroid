@@ -6,17 +6,39 @@ import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.AP
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import me.blf.myshoppinglist.MyShoppingListApp
 import me.blf.myshoppinglist.data.repository.StoreRepository
 
 class StoresViewModel(private val storeRep: StoreRepository) : ViewModel() {
-    val state = storeRep.observeAll().map { list ->
-        StoresUiState(stores = list) }
-        .stateIn(scope = viewModelScope, started = SharingStarted.WhileSubscribed(5000),
-            initialValue = StoresUiState())
+    fun onAddClick() {
+        _uiState.update { it.copy(isAddSheetOpen = true) }
+    }
+
+    fun onAddCancel() {
+        _uiState.update { it.copy(isAddSheetOpen = false, newStoreName = "") }
+    }
+
+    fun setNewStoreName(newName: String) {
+        _uiState.update { it.copy(newStoreName = newName) }
+    }
+
+    private val _uiState = MutableStateFlow(StoresUiState())
+    val state: StateFlow<StoresUiState> = combine(
+        storeRep.observeAll(),
+        _uiState
+    ) { storesList, localState ->
+        localState.copy(stores = storesList)
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = StoresUiState()
+    )
 
     companion object {
         val factory: ViewModelProvider.Factory = viewModelFactory {
