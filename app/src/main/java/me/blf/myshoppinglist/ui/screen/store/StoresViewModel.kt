@@ -12,8 +12,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import me.blf.myshoppinglist.MyShoppingListApp
 import me.blf.myshoppinglist.data.repository.StoreRepository
+import me.blf.myshoppinglist.model.Store
 
 class StoresViewModel(private val storeRep: StoreRepository) : ViewModel() {
     fun onAddClick() {
@@ -21,11 +23,17 @@ class StoresViewModel(private val storeRep: StoreRepository) : ViewModel() {
     }
 
     fun onAddCancel() {
-        _uiState.update { it.copy(isAddSheetOpen = false, newStoreName = "") }
+        _uiState.update { it.copy(isAddSheetOpen = false, newStoreName = "", errorMessage = null) }
     }
 
     fun setNewStoreName(newName: String) {
-        _uiState.update { it.copy(newStoreName = newName) }
+        _uiState.update { it.copy(newStoreName = newName, errorMessage = null) }
+    }
+
+    fun onSaveNewStore() {
+
+        viewModelScope.launch { storeRep.insert(Store(name =_uiState.value.newStoreName)) }
+        _uiState.update { it.copy(isAddSheetOpen = false, newStoreName = "") }
     }
 
     private val _uiState = MutableStateFlow(StoresUiState())
